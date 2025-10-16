@@ -54,9 +54,16 @@ const listAllValues = (obj) => {
 };
 
 const convertToMatrix = (arr) => {
-  const keys = []
-  keys.push(Object.keys(arr));
-  return keys
+  let newArr = [];
+  if (arr[0]) {
+    newArr.push(Object.keys(arr[0]))
+    for (let i = 0; i < arr.length; i++) {
+      newArr.push(Object.values(arr[i]))
+    }
+  } else {
+    return newArr
+  };
+return newArr
 };
 
 module.exports = {
